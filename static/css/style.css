@@ -591,6 +591,75 @@ main .section-list h2 {
         overflow-x: auto;
     }
 }
+
+/* ==============================
+   記事の書誌情報
+   ============================== */
+
+/* 記事タイトルの下の余白 */
+
+.article-page .article-title {
+    margin-bottom: 15px;
+}
+
+/* 書誌情報全体 */
+
+.article-meta {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: #666666;
+    margin-bottom: 25px;
+}
+
+/* 個別の書誌情報 */
+
+.meta-item {
+    margin-bottom: 3px;
+}
+
+/* タグの表示領域 */
+
+.article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+/* 個別のタグ */
+
+.article-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    background-color: #f5f5f5;
+    color: #444444;
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+/* タグにマウスを合わせたとき */
+
+.article-tag:hover {
+    background-color: #e8e8e8;
+    color: #222222;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .article-meta {
+        font-size: 0.82rem;
+    }
+
+    .article-tags {
+        gap: 6px;
+    }
+
+}
   .hero {
     margin-bottom: 24px;
   }
