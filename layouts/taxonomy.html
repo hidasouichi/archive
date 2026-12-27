@@ -1,0 +1,30 @@
+{{ define "main" }}
+
+<h1>
+  {{ if eq .Data.Plural "tags" }}
+    タグ一覧
+  {{ else }}
+    {{ .Title }}
+  {{ end }}
+</h1>
+
+<p>主題別に記事を閲覧できます。</p>
+
+<ul class="taxonomy-list">
+
+  {{ range .Data.Terms.Alphabetical }}
+
+  <li>
+    <a href="{{ .Page.RelPermalink }}">
+      {{ .Page.LinkTitle }}
+    </a>
+    <span class="article-count">
+      （{{ .Count }}件）
+    </span>
+  </li>
+
+  {{ end }}
+
+</ul>
+
+{{ end }}
