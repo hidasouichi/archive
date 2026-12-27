@@ -2,6 +2,8 @@
 title: "年表"
 description: "檜田相一の活動・執筆等の年表。"
 weight: 10
+timeline: true
+toc: true
 ---
 
 私の活動歴を備忘録的に残しておきます
