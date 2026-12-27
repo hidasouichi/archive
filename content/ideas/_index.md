@@ -8,3 +8,8 @@ aliases:
   - "/ideas/social-movement/"
   - "/ideas/student-movement/"
 ---
+
+## 記事を探す
+
+- [タグ別記事一覧](/tags/)
+- [公開年別記事一覧](/archive/years/)
