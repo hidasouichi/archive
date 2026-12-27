@@ -984,3 +984,140 @@ main .breadcrumb {
     }
 
 }
+
+/* ==============================
+   年表専用デザイン
+   ============================== */
+
+/* 年表ページ全体 */
+
+.timeline-page {
+    max-width: 100%;
+}
+
+/* 年ごとの見出し */
+
+.timeline-page .article-body h2 {
+    font-size: 1.4rem;
+    margin-top: 40px;
+    margin-bottom: 18px;
+    padding: 10px 15px;
+    background-color: #f0f2f4;
+    border-left: 4px solid #456789;
+    border-bottom: none;
+}
+
+/* 年表の表 */
+
+.timeline-page .article-body table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.93rem;
+    line-height: 1.7;
+    margin: 15px 0 35px;
+}
+
+/* 表の見出し */
+
+.timeline-page th {
+    background-color: #e9edf1;
+    font-weight: bold;
+}
+
+/* 各セル */
+
+.timeline-page th,
+.timeline-page td {
+    padding: 12px 10px;
+    border: 1px solid #dddddd;
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* 1列目：年月日 */
+
+.timeline-page th:nth-child(1),
+.timeline-page td:nth-child(1) {
+    width: 18%;
+}
+
+/* 2列目：出来事 */
+
+.timeline-page th:nth-child(2),
+.timeline-page td:nth-child(2) {
+    width: 55%;
+}
+
+/* 3列目：出典・補足 */
+
+.timeline-page th:nth-child(3),
+.timeline-page td:nth-child(3) {
+    width: 27%;
+}
+
+/* 出典・補足の文字 */
+
+.timeline-page td:nth-child(3) {
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+/* 交互に背景色を変更 */
+
+.timeline-page tbody tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+/* 年代別目次 */
+
+.timeline-page .article-toc {
+    background-color: #f5f6f7;
+}
+
+.timeline-page .article-toc nav > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    list-style: none;
+    padding-left: 0;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .timeline-page .article-body h2 {
+        font-size: 1.2rem;
+    }
+
+    .timeline-page .article-body table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        table-layout: auto;
+        font-size: 0.85rem;
+    }
+
+    .timeline-page th:nth-child(1),
+    .timeline-page td:nth-child(1) {
+        min-width: 80px;
+    }
+
+    .timeline-page th:nth-child(2),
+    .timeline-page td:nth-child(2) {
+        min-width: 200px;
+    }
+
+    .timeline-page th:nth-child(3),
+    .timeline-page td:nth-child(3) {
+        min-width: 120px;
+    }
+
+    .timeline-page th,
+    .timeline-page td {
+        padding: 8px;
+    }
+
+}
