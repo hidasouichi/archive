@@ -389,6 +389,208 @@ main .section-list h2 {
     font-size: 1.1rem;
   }
 }
+
+/* ==============================
+   個別記事のレイアウト
+   ============================== */
+
+.article-page {
+    max-width: 740px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+/* 記事タイトル */
+
+.article-page .article-title {
+    font-size: 2rem;
+    line-height: 1.5;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #cccccc;
+}
+
+/* 本文 */
+
+.article-body {
+    font-size: 1.05rem;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
+}
+
+.article-body p {
+    margin: 1.2em 0;
+}
+
+/* 大見出し */
+
+.article-body h2 {
+    font-size: 1.45rem;
+    line-height: 1.5;
+    margin-top: 2.5em;
+    margin-bottom: 1em;
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid #cccccc;
+}
+
+/* 小見出し */
+
+.article-body h3 {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-top: 2em;
+    margin-bottom: 0.8em;
+}
+
+.article-body h4 {
+    font-size: 1.05rem;
+    margin-top: 1.5em;
+}
+
+/* 箇条書き */
+
+.article-body ul,
+.article-body ol {
+    padding-left: 1.8em;
+    margin: 1.2em 0;
+}
+
+.article-body li {
+    margin-bottom: 0.5em;
+}
+
+/* 引用文 */
+
+.article-body blockquote {
+    margin: 1.8em 0;
+    padding: 10px 20px;
+    border-left: 4px solid #aaaaaa;
+    background-color: #f5f5f5;
+    color: #444444;
+}
+
+/* 画像 */
+
+.article-body img {
+    max-width: 100%;
+    height: auto;
+}
+
+.article-body figure {
+    margin: 2em 0;
+}
+
+.article-body figcaption {
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+/* 表 */
+
+.article-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    font-size: 0.95rem;
+}
+
+.article-body th,
+.article-body td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.article-body th {
+    background-color: #f2f2f2;
+}
+
+/* 目次 */
+
+.article-toc {
+    background-color: #f7f7f7;
+    border: 1px solid #dddddd;
+    padding: 20px 24px;
+    margin-bottom: 35px;
+}
+
+.toc-title {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.article-toc nav {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.article-toc ul {
+    padding-left: 1.5em;
+}
+
+.article-toc li {
+    margin-bottom: 5px;
+}
+
+/* 脚注 */
+
+.article-body .footnotes {
+    font-size: 0.9rem;
+    color: #555555;
+    margin-top: 3em;
+}
+
+/* コードブロック */
+
+.article-body pre {
+    overflow-x: auto;
+    padding: 15px;
+    background-color: #f5f5f5;
+}
+
+/* 上位ページに戻るリンク */
+
+.article-back {
+    border-top: 1px solid #cccccc;
+    margin-top: 50px;
+    padding-top: 20px;
+    font-size: 0.95rem;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .article-page .article-title {
+        font-size: 1.55rem;
+    }
+
+    .article-body {
+        font-size: 1rem;
+        line-height: 1.85;
+    }
+
+    .article-body h2 {
+        font-size: 1.3rem;
+    }
+
+    .article-body h3 {
+        font-size: 1.15rem;
+    }
+
+    .article-toc {
+        padding: 15px;
+    }
+
+    .article-body table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
   .hero {
     margin-bottom: 24px;
   }
