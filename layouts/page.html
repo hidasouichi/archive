@@ -3,7 +3,59 @@
 <article class="article-page">
 
   <div class="article-heading">
+
     <h1 class="article-title">{{ .Title }}</h1>
+
+    <div class="article-meta">
+
+      {{ with .Params.author }}
+      <div class="meta-item">
+        著者：{{ . }}
+      </div>
+      {{ end }}
+
+      {{ if not .Date.IsZero }}
+      <div class="meta-item">
+        公開日：
+        <time datetime="{{ .Date.Format "2006-01-02" }}">
+          {{ .Date.Format "2006年1月2日" }}
+        </time>
+      </div>
+      {{ end }}
+
+      {{ if and .Params.lastmod (not .Lastmod.IsZero) }}
+      <div class="meta-item">
+        最終更新日：
+        <time datetime="{{ .Lastmod.Format "2006-01-02" }}">
+          {{ .Lastmod.Format "2006年1月2日" }}
+        </time>
+      </div>
+      {{ end }}
+
+      {{ with .Params.written }}
+      <div class="meta-item">
+        執筆時期：{{ . }}
+      </div>
+      {{ end }}
+
+      {{ with .Params.source }}
+      <div class="meta-item">
+        初出・出典：{{ . }}
+      </div>
+      {{ end }}
+
+      {{ with .GetTerms "tags" }}
+      <div class="article-tags">
+        {{ range . }}
+        <a class="article-tag" href="{{ .RelPermalink }}">
+          {{ .LinkTitle }}
+        </a>
+        {{ end }}
+      </div>
+      {{ end }}
+
+    </div>
+
   </div>
 
   {{ if .Params.toc }}
