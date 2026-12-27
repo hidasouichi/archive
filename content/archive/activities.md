@@ -12,6 +12,6 @@ weight: 30
 - 資料種別：チラシ
 - 概要：宮城県の在日コリアンの歴史
 
-![学習会の開催案内](/materials/2026/social-seminar-15th.jpg)
+![学習会の開催案内](static/materials/2026/第15回チラシ.jpg)
 
-[PDFを閲覧する](/materials/2026/social-seminar-15th.pdf)
+[PDFを閲覧する](static/materials/2026/第15回チラシ.pdf)
