@@ -324,7 +324,71 @@ main .home-site h2 {
   .home-section {
     padding: 18px;
   }
+/* セクション一覧ページ */
 
+.section-header {
+  margin-bottom: 36px;
+}
+
+.section-description {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.section-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid #deded8;
+}
+
+.section-list li {
+  padding: 24px 4px;
+  margin: 0;
+  border-bottom: 1px solid #deded8;
+}
+
+main .section-list h2 {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.section-list h2 a {
+  color: #245784;
+  text-decoration: none;
+}
+
+.section-list h2 a:hover {
+  text-decoration: underline;
+}
+
+.section-list p {
+  font-size: 0.95rem;
+  color: #666;
+  margin: 8px 0 0;
+  line-height: 1.7;
+}
+
+.section-list time {
+  display: block;
+  font-size: 0.85rem;
+  color: #777;
+  margin-bottom: 6px;
+}
+
+/* スマートフォン */
+
+@media (max-width: 650px) {
+  .section-list li {
+    padding: 18px 0;
+  }
+
+  main .section-list h2 {
+    font-size: 1.1rem;
+  }
+}
   .hero {
     margin-bottom: 24px;
   }
