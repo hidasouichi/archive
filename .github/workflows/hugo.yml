@@ -33,7 +33,7 @@ jobs:
           hugo-version: "0.166.0"
           extended: true
 
-      -       - name: Build with Hugo
+      - name: Build with Hugo
         run: |
           hugo \
             --gc \
