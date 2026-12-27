@@ -1,0 +1,41 @@
+{{ define "main" }}
+
+<h1>タグ・分類：{{ .Title }}</h1>
+
+<p>該当記事：{{ len .Pages }}件</p>
+
+<div class="filtered-article-list">
+
+  {{ range .Pages.ByDate.Reverse }}
+
+  <div class="filtered-article-item">
+
+    {{ if not .Date.IsZero }}
+    <div class="filtered-article-date">
+      {{ .Date.Format "2006年1月2日" }}
+    </div>
+    {{ end }}
+
+    <h2>
+      <a href="{{ .RelPermalink }}">
+        {{ .Title }}
+      </a>
+    </h2>
+
+    {{ with .Description }}
+    <p>{{ . }}</p>
+    {{ end }}
+
+  </div>
+
+  {{ end }}
+
+</div>
+
+<p>
+  <a href="{{ .Data.Plural | relLangURL }}">
+    ← 分類一覧に戻る
+  </a>
+</p>
+
+{{ end }}
