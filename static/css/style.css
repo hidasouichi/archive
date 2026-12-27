@@ -898,3 +898,89 @@ main .breadcrumb {
     }
 
 }
+
+/* ==============================
+   タグ別・公開年別記事一覧
+   ============================== */
+
+/* タグ一覧 */
+
+.taxonomy-list {
+    list-style: none;
+    padding: 0;
+}
+
+.taxonomy-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.article-count {
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+/* タグ別の記事一覧 */
+
+.filtered-article-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.filtered-article-item h2 {
+    font-size: 1.15rem;
+    margin: 5px 0 10px;
+    border: none;
+}
+
+.filtered-article-item p {
+    font-size: 0.9rem;
+    color: #555555;
+    line-height: 1.8;
+}
+
+.filtered-article-date {
+    font-size: 0.8rem;
+    color: #666666;
+}
+
+/* 公開年別一覧 */
+
+.year-group {
+    margin: 35px 0;
+}
+
+.year-group h2 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #cccccc;
+}
+
+.year-article-list {
+    list-style: none;
+    padding: 0;
+}
+
+.year-article-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.year-article-date {
+    display: inline-block;
+    min-width: 90px;
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+
+    .year-article-date {
+        display: block;
+        margin-bottom: 3px;
+    }
+
+    .filtered-article-item h2 {
+        font-size: 1.05rem;
+    }
+
+}
