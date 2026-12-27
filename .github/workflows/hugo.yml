@@ -33,21 +33,18 @@ jobs:
           hugo-version: "0.166.0"
           extended: true
 
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v5
-
-      - name: Build with Hugo
+      -       - name: Build with Hugo
         run: |
           hugo \
             --gc \
             --minify \
+            --destination "${{ runner.temp }}/hugo-public" \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./public
+          path: "${{ runner.temp }}/hugo-public"
 
   deploy:
     environment:
