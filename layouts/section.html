@@ -1,20 +1,59 @@
 {{ define "main" }}
 
-<h1>{{ .Title }}</h1>
+<section class="section-header">
 
-{{ .Content }}
+  <h1>{{ .Title }}</h1>
 
-{{ with .Pages }}
+  {{ with .Content }}
+    <div class="section-description">
+      {{ . }}
+    </div>
+  {{ else }}
+    {{ with .Description }}
+      <p class="section-description">{{ . }}</p>
+    {{ end }}
+  {{ end }}
+
+</section>
+
+{{ $pages := .Pages.ByWeight }}
+
+{{ if eq .Section "ideas" }}
+  {{ $pages = .RegularPages.ByDate.Reverse }}
+{{ end }}
+
+{{ with $pages }}
+
   <ul class="section-list">
-    {{ range .ByWeight }}
+
+    {{ range . }}
+
       <li>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+
+        {{ if eq .Section "ideas" }}
+          {{ if not .Date.IsZero }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">
+              {{ .Date.Format "2006年1月2日" }}
+            </time>
+          {{ end }}
+        {{ end }}
+
+        <h2>
+          <a href="{{ .RelPermalink }}">
+            {{ .Title }}
+          </a>
+        </h2>
+
         {{ with .Description }}
           <p>{{ . }}</p>
         {{ end }}
+
       </li>
+
     {{ end }}
+
   </ul>
+
 {{ end }}
 
 {{ end }}
