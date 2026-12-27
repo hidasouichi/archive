@@ -1,0 +1,43 @@
+{{ define "main" }}
+
+<h1>{{ .Title }}</h1>
+
+{{ .Content }}
+
+{{ $pages := where .Site.RegularPages "Section" "in" (slice "ideas" "archive") }}
+
+{{ range $pages.GroupByDate "2006" }}
+
+  {{ if ne .Key "0001" }}
+
+  <section class="year-group">
+
+    <h2>{{ .Key }}年</h2>
+
+    <ul class="year-article-list">
+
+      {{ range .Pages }}
+
+      <li>
+
+        <span class="year-article-date">
+          {{ .Date.Format "01月02日" }}
+        </span>
+
+        <a href="{{ .RelPermalink }}">
+          {{ .Title }}
+        </a>
+
+      </li>
+
+      {{ end }}
+
+    </ul>
+
+  </section>
+
+  {{ end }}
+
+{{ end }}
+
+{{ end }}
