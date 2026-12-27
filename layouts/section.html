@@ -4,12 +4,17 @@
 
 {{ .Content }}
 
-<ul>
-  {{ range .Pages }}
-    <li>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    </li>
-  {{ end }}
-</ul>
+{{ with .Pages }}
+  <ul class="section-list">
+    {{ range .ByWeight }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ with .Description }}
+          <p>{{ . }}</p>
+        {{ end }}
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}
 
 {{ end }}
