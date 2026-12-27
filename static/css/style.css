@@ -214,3 +214,118 @@ footer {
   display: inline-block;
   font-weight: 500;
 }
+
+/* トップページのレイアウト */
+
+.hero {
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+}
+
+.intro {
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-section {
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 4px;
+}
+
+main .home-section h2 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  font-size: 1.25rem;
+  border-bottom: 1px solid #deded8;
+}
+
+.home-section h2 a {
+  color: #263746;
+  text-decoration: none;
+}
+
+.home-description {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 12px 0;
+}
+
+.home-links {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.home-links li {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #eeeeea;
+}
+
+.home-links li:last-child {
+  border-bottom: none;
+}
+
+.home-links a {
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.home-links a:hover {
+  text-decoration: underline;
+}
+
+.home-links time {
+  display: block;
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.home-all {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+}
+
+.home-site {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: #eeeee9;
+  border-radius: 4px;
+}
+
+main .home-site h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.home-site p {
+  margin-bottom: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* スマートフォン */
+
+@media (max-width: 650px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .home-section {
+    padding: 18px;
+  }
+
+  .hero {
+    margin-bottom: 24px;
+  }
+}
