@@ -1,62 +1,74 @@
 {{ define "main" }}
 
 <section class="hero">
-  <h1>{{ .Title }}</h1>
-
   <div class="intro">
     {{ .Content }}
   </div>
 </section>
 
-<section class="home-section">
-  <h2><a href="/about/">檜田相一について</a></h2>
-  <p>プロフィールや現在取り組んでいることについて。</p>
+<div class="home-grid">
 
-  <ul class="home-links">
-    <li><a href="/about/profile/">プロフィール</a></li>
-    <li><a href="/about/workspace/">現在の作業場</a></li>
-  </ul>
-</section>
+  {{ range slice "about" "archive" "ideas" "resources" }}
 
-<section class="home-section">
-  <h2><a href="/archive/">アーカイブ</a></h2>
-  <p>これまでの文章、活動、資料などを整理して掲載しています。</p>
+    {{ with site.GetPage . }}
 
-  <ul class="home-links">
-    <li><a href="/archive/timeline/">年表</a></li>
-    <li><a href="/archive/writings/">執筆した文章</a></li>
-    <li><a href="/archive/activities/">ビラと活動記録</a></li>
-    <li><a href="/archive/other/">その他</a></li>
-  </ul>
-</section>
+      <section class="home-section">
 
-<section class="home-section">
-  <h2><a href="/ideas/">考えていること</a></h2>
-  <p>現在考えていることや、さまざまなテーマについて書いた文章を掲載しています。</p>
+        <h2>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h2>
 
-  <ul class="home-links">
-    {{ range first 5 (where .Site.RegularPages "Section" "ideas") }}
-      <li>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      </li>
+        {{ with .Description }}
+          <p class="home-description">{{ . }}</p>
+        {{ end }}
+
+        {{ if eq .Section "ideas" }}
+
+          <ul class="home-links">
+            {{ range first 5 .RegularPages.ByDate.Reverse }}
+              <li>
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+
+                {{ if not .Date.IsZero }}
+                  <time datetime="{{ .Date.Format "2006-01-02" }}">
+                    {{ .Date.Format "2006年1月2日" }}
+                  </time>
+                {{ end }}
+              </li>
+            {{ end }}
+          </ul>
+
+          <p class="home-all">
+            <a href="{{ .RelPermalink }}">文章一覧を見る →</a>
+          </p>
+
+        {{ else }}
+
+          <ul class="home-links">
+            {{ range .Pages.ByWeight }}
+              <li>
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+              </li>
+            {{ end }}
+          </ul>
+
+        {{ end }}
+
+      </section>
+
     {{ end }}
-  </ul>
-</section>
 
-<section class="home-section">
-  <h2><a href="/resources/">資料室</a></h2>
-  <p>関連するアーカイブや、参考にしている資料をまとめています。</p>
+  {{ end }}
 
-  <ul class="home-links">
-    <li><a href="/resources/tohoku-student-movement/">東北大学生運動アーカイブ</a></li>
-    <li><a href="/resources/references/">参考にしているもの</a></li>
-    <li><a href="/resources/other/">その他</a></li>
-  </ul>
-</section>
+</div>
 
-<section class="home-section">
-  <h2><a href="/site/">このサイトについて</a></h2>
-  <p>このサイトの目的、運営方針、運営者、連絡先について。</p>
-</section>
+{{ with site.GetPage "site" }}
+  <section class="home-site">
+    <h2>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h2>
+    <p>サイトの運営方針、運営者、連絡先について。</p>
+  </section>
+{{ end }}
 
 {{ end }}
