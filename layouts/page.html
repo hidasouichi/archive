@@ -1,7 +1,7 @@
 {{ define "main" }}
 
-<article class="article-page">
-
+<article class="article-page{{ if .Params.timeline }} timeline-page{{ end }}">
+  
   <div class="article-heading">
 
     <h1 class="article-title">{{ .Title }}</h1>
@@ -60,7 +60,13 @@
 
   {{ if .Params.toc }}
   <aside class="article-toc">
-    <div class="toc-title">目次</div>
+    <div class="toc-title">
+  {{ if .Params.timeline }}
+    年代別目次
+  {{ else }}
+    目次
+  {{ end }}
+</div>
     {{ .TableOfContents }}
   </aside>
   {{ end }}
