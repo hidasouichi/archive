@@ -1,9 +1,30 @@
 {{ define "main" }}
 
-<article>
-  <h1>{{ .Title }}</h1>
+<article class="article-page">
 
-  {{ .Content }}
+  <div class="article-heading">
+    <h1 class="article-title">{{ .Title }}</h1>
+  </div>
+
+  {{ if .Params.toc }}
+  <aside class="article-toc">
+    <div class="toc-title">目次</div>
+    {{ .TableOfContents }}
+  </aside>
+  {{ end }}
+
+  <div class="article-body">
+    {{ .Content }}
+  </div>
+
+  {{ with .Parent }}
+  <div class="article-back">
+    <a href="{{ .RelPermalink }}">
+      ← {{ .Title }}に戻る
+    </a>
+  </div>
+  {{ end }}
+
 </article>
 
 {{ end }}
