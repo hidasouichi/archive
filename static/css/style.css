@@ -664,3 +664,83 @@ main .section-list h2 {
     margin-bottom: 24px;
   }
 }
+
+/* ==============================
+   パンくずリスト
+   ============================== */
+
+main .breadcrumb {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #666666;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 15px 0 25px 0;
+}
+
+/* パンくずリスト全体 */
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* 各項目 */
+
+.breadcrumb li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 上位ページへのリンク */
+
+.breadcrumb a {
+    color: #456789;
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* 区切り記号 */
+
+.breadcrumb-separator {
+    color: #999999;
+}
+
+/* 現在閲覧しているページ */
+
+.breadcrumb-current {
+    color: #666666;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    main .breadcrumb {
+        font-size: 0.75rem;
+        margin-bottom: 20px;
+    }
+
+    .breadcrumb ol {
+        gap: 3px 6px;
+    }
+
+}
